@@ -48,8 +48,8 @@ aws-zero-trust-zsp/
 
 ## Project Roadmap
 
-- [ ] Phase 1 — Environment and AWS account preparation
-- [ ] Phase 2 — Security architecture and threat modeling
+- [x] Phase 1 — Environment and AWS account preparation
+- [x] Phase 2 — Security architecture and threat modeling
 - [ ] Phase 3 — Zero Trust and IAM security controls
 - [ ] Phase 4 — Zero Standing Privilege and JIT access
 - [ ] Phase 5 — Security monitoring and SOC alerts
@@ -66,6 +66,18 @@ AWS service availability and potential costs will be evaluated before deployment
 ## Project Status
 
 In progress — December 2026.
+
+## Architecture Documentation
+
+- [Project Scope](docs/04-project-scope.md)
+- [Actors and Identities](docs/05-actors-and-identities.md)
+- [Protected Assets](docs/06-protected-assets.md)
+- [Security Architecture](docs/07-security-architecture.md)
+- [Trust Boundaries](docs/08-trust-boundaries.md)
+- [STRIDE Threat Model](docs/09-stride-threat-model.md)
+- [IAM Permission Matrix](docs/10-iam-permission-matrix.md)
+- [SOC Detection Scenarios](docs/11-soc-detection-scenarios.md)
+- [Architecture Design Review](docs/12-architecture-design-review.md)
 
 ## Author
 
