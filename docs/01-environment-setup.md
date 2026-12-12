@@ -164,25 +164,22 @@ Network troubleshooting included TCP connectivity tests and IPv4/IPv6 comparison
 
 
 
-\### AWS IAM Endpoint Connectivity
+### AWS IAM Endpoint Connectivity
 
+Initial AWS CLI requests to iam.amazonaws.com
+experienced connection timeouts.
 
+A subsequent connectivity test confirmed successful
+TCP communication over port 443.
 
-AWS CLI requests to iam.amazonaws.com experienced connection timeouts.
+The following command was executed successfully:
 
+aws iam list-roles --profile zero-trust-lab --max-items 5
 
+IAM API connectivity and role enumeration were validated.
 
-STS identity verification remained functional.
-
-
-
-IAM configuration was therefore inspected through the AWS Management Console.
-
-
-
-The underlying network issue remains unresolved.
-
-
+The root cause of the previous intermittent network
+issue remains unidentified.
 
 \## 7. Phase Status
 
@@ -217,4 +214,41 @@ Security evidence is stored locally and excluded from GitHub.
 
 
 Sensitive account identifiers, authentication URLs and credentials must not be published.
+
+## 9. Final Security Verification
+
+### AWS Budget
+
+- Budget name: My Zero-Spend Budget
+- Monthly budget: 1 USD
+- Alert threshold: Actual cost greater than 0.01 USD
+- Renewal: Recurring
+- Scope: All AWS services
+- Email recipient: Configured and verified
+- Automatic budget actions: None
+
+Credit treatment remains unconfirmed.
+Actual email alert delivery has not been tested.
+
+### Root Access Security
+
+The AWS environment uses a project-based access
+model with AWS Builder ID.
+
+Builder ID MFA is enabled.
+
+Administrative access is provided through
+AccountFullAccessRole.
+
+Traditional root user access was not available
+for direct verification in the observed interface.
+
+### IAM API Connectivity
+
+- TCP port 443: Successful
+- IAM API authentication: Successful
+- IAM role enumeration: Successful
+
+No IAM resources or permissions were modified
+during these verification tests.
 
