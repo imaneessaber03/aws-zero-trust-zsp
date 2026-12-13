@@ -50,7 +50,7 @@ aws-zero-trust-zsp/
 
 - [x] Phase 1 — Environment and AWS account preparation
 - [x] Phase 2 — Security architecture and threat modeling
-- [ ] Phase 3 — Zero Trust and IAM security controls
+- [x] Phase 3 — Zero Trust and IAM security controls
 - [ ] Phase 4 — Zero Standing Privilege and JIT access
 - [ ] Phase 5 — Security monitoring and SOC alerts
 - [ ] Phase 6 — Security testing and validation
