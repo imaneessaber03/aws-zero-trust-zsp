@@ -67,6 +67,8 @@ AWS service availability and potential costs will be evaluated before deployment
 
 In progress — December 2026.
 
+The main Phase 4 resources were confirmed in AWS. The latest traceability changes still need deployment and validation. The [Phase 4 JIT guide](docs/15-phase-4-zsp-jit.md) explains the approval workflow, the security controls, and the remaining tests.
+
 ## Architecture Documentation
 
 - [Project Scope](docs/04-project-scope.md)
