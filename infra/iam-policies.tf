@@ -29,7 +29,21 @@ resource "aws_iam_policy" "developer" {
         ]
 
         Resource = local.object_arn
+      },
+
+      {
+        Sid    = "AllowJITWorkflow"
+        Effect = "Allow"
+        Action = "lambda:InvokeFunction"
+
+        Resource = [
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest:$LATEST",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker:$LATEST"
+        ]
       }
+
     ]
   })
 }

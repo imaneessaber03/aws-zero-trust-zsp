@@ -39,3 +39,6 @@ Thumbs.db
 
 # Unverified security evidence
 evidence/
+
+# Generated Lambda deployment packages
+infra/build/

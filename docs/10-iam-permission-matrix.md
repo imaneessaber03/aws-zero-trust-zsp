@@ -90,7 +90,7 @@ Deny indicates an operation that must not be authorized. The implementation may 
 
 \- s3:PutObject
 
-\- lambda:InvokeFunction — dedicated JIT request function only.
+\- lambda:InvokeFunction — JIT request and broker functions. Use synchronous invocation for credential delivery.
 
 
 

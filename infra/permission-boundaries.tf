@@ -51,7 +51,39 @@ resource "aws_iam_policy" "developer_boundary" {
         ]
 
         Resource = "*"
+      },
+
+      {
+        Sid    = "AllowAuthorizedJITFunctions"
+        Effect = "Allow"
+        Action = "lambda:InvokeFunction"
+
+        Resource = [
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest:$LATEST",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker:$LATEST"
+        ]
+      },
+      {
+        Sid    = "DenyUnauthorizedLambdaInvocation"
+        Effect = "Deny"
+        Action = "lambda:InvokeFunction"
+
+        NotResource = [
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITRequest:$LATEST",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker",
+          "arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.current.account_id}:function:${local.name_prefix}-JITBroker:$LATEST"
+        ]
+      },
+      {
+        Sid      = "DenyLegacyAsyncInvocation"
+        Effect   = "Deny"
+        Action   = "lambda:InvokeAsync"
+        Resource = "*"
       }
+
     ]
   })
 }

@@ -264,6 +264,10 @@ The broker must validate the request identity, approval status, permitted operat
 
 Temporary credentials must not be exposed in logs or stored in the GitHub repository.
 
+In the single-owner lab, the owner assumes the Developer role to submit and retrieve a request and the Approver role to decide it. IAM controls access to each function. The workflow records fixed role labels, so they establish the expected role for each step. The direct Lambda invocation does not bind retrieval to the specific AWS session that submitted the request.
+
+DynamoDB links creation, decision, and successful issuance through the business `request_id` and records the Lambda execution IDs in `request_lambda_request_id`, `decision_lambda_request_id`, and `issuance_lambda_request_id`. The execution IDs correlate Lambda logs. The STS session name `JIT-<request_id>` correlates the issuance with the request. Use synchronous broker invocation to receive temporary credentials. Existing records may lack the new fields, and the workflow can still process them.
+
 
 
 The detailed request storage and approval mechanism will be finalized before implementation.
